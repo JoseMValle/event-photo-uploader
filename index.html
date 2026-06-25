@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sube tus fotos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>📸 Comparte tus fotos</h1>
+    <p class="subtitle">Selecciona las fotos y súbelas al álbum del evento.</p>
+
+    <input id="fileInput" type="file" accept="image/*" multiple />
+
+    <div class="actions">
+      <button id="uploadBtn" disabled>Subir fotos</button>
+      <button id="clearBtn" type="button" disabled>Limpiar</button>
+    </div>
+
+    <div id="selectedInfo" class="info hidden"></div>
+    <ul id="fileList" class="file-list"></ul>
+
+    <div id="progressWrap" class="progress-wrap hidden">
+      <div class="progress-bar">
+        <div id="progressBar"></div>
+      </div>
+      <div id="progressText" class="progress-text">0%</div>
+    </div>
+
+    <p id="status" class="status"></p>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
