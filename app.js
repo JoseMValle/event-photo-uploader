@@ -36,15 +36,14 @@ successText.textContent = cfg.successText || "Tus fotos se han subido correctame
 let selectedFiles = [];
 
 function humanSize(bytes) {
-  if (bytes < 1024) return `${bytes} B`;
-  const units = ["KB", "MB", "GB", "TB"];
-  let value = bytes;
-  let i = 0;
-  while (value >= 1024 && i < units.length - 1) {
-    value /= 1024;
-    i++;
-  }
-  return `${value.toFixed(value >= 10 ? 0 : 1)} ${units[i]}`;
+  if (bytes === 0) return "0 B";
+
+    const k = 1024;
+    const units = ["B", "KB", "MB", "GB", "TB"];
+
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+    return `${(bytes / Math.pow(k, i)).toFixed(i < 2 ? 0 : 1)} ${units[i]}`;
 }
 
 function safeName(name) {
