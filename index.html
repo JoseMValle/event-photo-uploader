@@ -4,31 +4,67 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sube tus fotos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="card">
-    <h1>📸 Comparte tus fotos</h1>
-    <p class="subtitle">Selecciona las fotos y súbelas al álbum del evento.</p>
+  <main class="page-shell">
+    <section id="uploaderView" class="panel">
+      <header class="event-header">
+        <div id="eventTitle" class="event-title">Enlace Lara & Jose 3/7/2026</div>
+      </header>
 
-    <input id="fileInput" type="file" accept="image/*" multiple />
-
-    <div class="actions">
-      <button id="uploadBtn" disabled>Subir fotos</button>
-      <button id="clearBtn" type="button" disabled>Limpiar</button>
-    </div>
-
-    <div id="selectedInfo" class="info hidden"></div>
-    <ul id="fileList" class="file-list"></ul>
-
-    <div id="progressWrap" class="progress-wrap hidden">
-      <div class="progress-bar">
-        <div id="progressBar"></div>
+      <div class="hero">
+        <div class="hero-icon">📷</div>
+        <h1 id="welcomeTitle">Comparte tus fotos</h1>
+        <p id="welcomeText">Tus fotos ayudarán a crear recuerdos inolvidables.</p>
       </div>
-      <div id="progressText" class="progress-text">0%</div>
-    </div>
 
-    <p id="status" class="status"></p>
+      <section class="dropzone" id="dropzone">
+        <input id="fileInput" type="file" accept="image/*" multiple />
+        <div class="dropzone-inner">
+          <div class="upload-icon">☁︎</div>
+          <div class="dropzone-main">Arrastra tus fotos aquí</div>
+          <div class="dropzone-sub">o</div>
+          <button id="selectBtn" class="btn btn-secondary" type="button">Seleccionar fotos</button>
+        </div>
+      </section>
+
+      <div id="selectedInfo" class="selected-info hidden"></div>
+
+      <div id="fileList" class="file-grid"></div>
+
+      <div class="actions">
+        <button id="uploadBtn" class="btn btn-primary" disabled>Subir fotos</button>
+        <button id="clearBtn" class="btn btn-ghost" type="button" disabled>Limpiar</button>
+      </div>
+
+      <section id="progressWrap" class="progress-wrap hidden">
+        <div class="progress-row">
+          <span>Progreso de la subida</span>
+          <span id="progressText">0 / 0</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressBar"></div>
+        </div>
+        <div id="status" class="status"></div>
+      </section>
+
+      <footer class="footer-note">
+        Tus fotos se suben de forma segura y privada.
+      </footer>
+    </section>
+
+    <section id="successView" class="panel success-panel hidden">
+      <div class="success-icon">✓</div>
+      <div id="successTitle" class="success-title">¡Gracias por compartir tus recuerdos!</div>
+      <div id="successText" class="success-text">Tus fotos se han subido correctamente.</div>
+      <div class="success-heart">♥</div>
+    </section>
   </main>
 
   <script src="config.js"></script>
